@@ -1,7 +1,7 @@
 import requests
 
 def check_https(url):
-    if not url.startswith('http'):
+    if '://' not in url:
         url = 'http://' + url  # Add http if not present
 
     try:
@@ -11,7 +11,7 @@ def check_https(url):
         else:
             return False
     except requests.exceptions.RequestException:
-        return False
+        return None
 
 def humorous_analysis(is_https):
     if is_https:
@@ -22,6 +22,9 @@ def humorous_analysis(is_https):
 def main():
     url = input("Enter the URL of the website to check: ")
     is_https = check_https(url)
+    if is_https is None:
+        print(f"Could not determine HTTPS use for {url}. The request failed.")
+        return
     analysis = humorous_analysis(is_https)
     
     if is_https:
